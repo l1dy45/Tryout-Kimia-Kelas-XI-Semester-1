@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tryout Kimia Kelas XI Semester 1</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        .stimulus-content img {
+            max-width: 100%;
+            max-height: 260px;
+            border-radius: 0.5rem;
+            border: 1px solid #e2e8f0;
+            cursor: zoom-in;
+            margin: 0.75rem 0;
+            transition: transform 0.2s;
+        }
+        .stimulus-content img:hover {
+            transform: scale(1.01);
+        }
+        .option-content img {
+            max-height: 110px;
+            border-radius: 0.375rem;
+            border: 1px solid #e2e8f0;
+            cursor: zoom-in;
+            margin-top: 0.25rem;
+        }
+        .stimulus-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.75rem 0;
+            font-size: 0.875rem;
+            background-color: #ffffff;
+        }
+        .stimulus-table th, .stimulus-table td {
+            border: 1px solid #cbd5e1;
+            padding: 0.5rem 0.75rem;
+            text-align: left;
+        }
+        .stimulus-table th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+            color: #334155;
+        }
+        sub, sup {
+            font-size: 75%;
+            line-height: 0;
+            position: relative;
+            vertical-align: baseline;
+        }
+        sup { top: -0.5em; }
+        sub { bottom: -0.25em; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- ==================== HALAMAN 1: LOGIN & IDENTITAS ==================== -->
+    <section id="login-screen" class="flex-1 flex items-center justify-center p-4 bg-gradient-to-br from-slate-100 to-teal-50">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+            <div class="bg-teal-700 p-6 text-white text-center">
+                <!-- Logo Sekolah & Nama Instansi -->
+                <div class="flex flex-col items-center justify-center mb-3">
+                    <div class="w-20 h-20 rounded-full bg-white p-1.5 shadow-md flex items-center justify-center overflow-hidden mb-2">
+                        <img src="https://i.imgur.com/6j7bQ0X.jpg" 
+                             onerror="this.onerror=null; this.src='https://imgur.com/6j7bQ0X.jpg';" 
+                             alt="Logo SMAN 1 Waru Sidoarjo" 
+                             class="w-full h-full object-contain rounded-full">
+                    </div>
+                    <p class="text-sm font-bold tracking-wide text-teal-50 uppercase">SMAN 1 Waru Sidoarjo</p>
+                </div>
+
+                <h1 class="text-2xl font-bold leading-tight">Tryout Kimia Kelas XI Semester 1</h1>
+                <p class="text-teal-100 text-sm mt-1">25 Soal Pilihan Ganda • Durasi 90 Menit</p>
+            </div>
+            
+            <form id="login-form" class="p-6 space-y-4">
+                <div id="login-error" class="hidden p-3 bg-rose-50 border border-rose-200 text-rose-700 text-sm rounded-lg font-medium"></div>
+
+                <div>
+                    <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-1">Nama Lengkap</label>
+                    <input type="text" id="student-name" required placeholder="Masukkan nama lengkap Anda"
+                        class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none transition">
+                </div>
+
+                <div>
+                    <label for="student-class" class="block text-sm font-semibold text-slate-700 mb-1">Kelas</label>
+                    <select id="student-class" required
+                        class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none bg-white transition">
+                        <option value="" disabled selected>-- Pilih Kelas --</option>
+                        <option value="XI-1">XI-1</option>
+                        <option value="XI-2">XI-2</option>
+                        <option value="XI-3">XI-3</option>
+                        <option value="XI-4">XI-4</option>
+                        <option value="XI-5">XI-5</option>
+                        <option value="XI-6">XI-6</option>
+                        <option value="XI-7">XI-7</option>
+                        <option value="XI-8">XI-8</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="exam-token" class="block text-sm font-semibold text-slate-700 mb-1">Token Ujian</label>
+                    <input type="text" id="exam-token" required placeholder="Masukkan token (Contoh: KIMIA2026)" autocomplete="off"
+                        class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none uppercase font-mono transition">
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-800 space-y-1">
+                    <p class="font-bold flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                        Peraturan Sistem Anti-Cheat:
+                    </p>
+                    <ul class="list-disc pl-5 space-y-0.5">
+                        <li>Ujian otomatis berjalan dalam mode <strong>Layar Penuh (Fullscreen)</strong>.</li>
+                        <li>Dilarang berpindah tab, keluar fullscreen, klik kanan, atau menekan tombol pintasan.</li>
+                        <li>Batas maksimal adalah <strong>10 kali pelanggaran</strong> (otomatis submit).</li>
+                    </ul>
+                </div>
+
+                <button type="submit"
+                    class="w-full py-3 px-4 bg-teal-600 hover:bg-teal-700 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transition duration-150 flex items-center justify-center gap-2">
+                    <span>Mulai</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== HALAMAN 2: RUANG UJIAN ==================== -->
+    <section id="exam-screen" class="hidden flex-1 flex flex-col h-screen overflow-hidden">
+        <!-- Header Sticky -->
+        <header class="bg-white border-b border-slate-200 px-4 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm z-10">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-teal-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+                    XI
+                </div>
+                <div>
+                    <h1 class="font-bold text-slate-800 text-base lg:text-lg leading-tight">Tryout Kimia Kelas XI Semester 1</h1>
+                    <p id="header-student-info" class="text-xs text-slate-500 font-medium">Peserta: - | Kelas: -</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3 sm:gap-4">
+                <!-- Indikator Pelanggaran -->
+                <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-semibold" title="Jumlah Pelanggaran">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    <span>Pelanggaran: <span id="violation-counter">0</span>/10</span>
+                </div>
+
+                <!-- Timer Hitung Mundur -->
+                <div id="timer-box" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-800 text-white font-mono text-sm sm:text-base font-bold shadow-sm">
+                    <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span id="timer-display">01:30:00</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Konten Utama -->
+        <main class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+            <!-- Panel Kiri: Area Soal -->
+            <div class="flex-1 overflow-y-auto p-4 lg:p-8">
+                <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-5 lg:p-8">
+                    <!-- Nomor Soal & Status -->
+                    <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+                        <span class="px-3.5 py-1 bg-teal-50 text-teal-700 border border-teal-200 rounded-full text-sm font-bold">
+                            Soal No. <span id="current-q-num">1</span> <span class="text-slate-400 font-normal">dari 25</span>
+                        </span>
+                        <span id="q-status-badge" class="text-xs font-medium px-2.5 py-1 rounded bg-slate-100 text-slate-600">
+                            Belum Dijawab
+                        </span>
+                    </div>
+
+                    <!-- Stimulus Soal -->
+                    <div id="stimulus-container" class="hidden mb-6 p-4 bg-slate-50 border-l-4 border-teal-500 rounded-r-lg text-sm sm:text-base text-slate-700 leading-relaxed stimulus-content">
+                    </div>
+
+                    <!-- Pertanyaan -->
+                    <div id="question-text" class="text-base sm:text-lg font-medium text-slate-900 leading-relaxed mb-6">
+                    </div>
+
+                    <!-- Pilihan Jawaban -->
+                    <div id="options-container" class="space-y-3">
+                    </div>
+
+                    <!-- Navigasi Bawah Soal -->
+                    <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                        <button id="btn-prev" onclick="navigateQuestion(-1)"
+                            class="px-4 py-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-medium text-sm flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                            Sebelumnya
+                        </button>
+
+                        <label class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-amber-50 border border-amber-300 text-amber-800 cursor-pointer hover:bg-amber-100 transition select-none">
+                            <input type="checkbox" id="flag-checkbox" onchange="toggleFlag()" class="w-4 h-4 accent-amber-500 rounded cursor-pointer">
+                            <span class="text-sm font-semibold">Ragu-ragu</span>
+                        </label>
+
+                        <button id="btn-next" onclick="navigateQuestion(1)"
+                            class="px-5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-medium text-sm flex items-center gap-1.5 transition">
+                            Selanjutnya
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel Kanan: Navigasi Nomor Soal -->
+            <aside class="w-full lg:w-80 bg-white border-t lg:border-t-0 lg:border-l border-slate-200 p-4 lg:p-6 flex flex-col justify-between overflow-y-auto shrink-0">
+                <div>
+                    <h2 class="text-sm font-bold text-slate-700 uppercase tracking-wider mb-3">Navigasi Nomor Soal</h2>
+                    
+                    <div id="question-nav-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-2 mb-5">
+                    </div>
+
+                    <div class="space-y-2 text-xs text-slate-600 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-4 rounded bg-emerald-600 inline-block"></span>
+                            <span>Sudah Dijawab (<span id="count-answered">0</span>)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-4 rounded bg-amber-400 inline-block"></span>
+                            <span>Ragu-ragu (<span id="count-flagged">0</span>)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-4 rounded bg-white border border-slate-300 inline-block"></span>
+                            <span>Belum Dijawab (<span id="count-unanswered">25</span>)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-slate-200">
+                    <button onclick="openSubmitModal()"
+                        class="w-full py-3 px-4 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Selesai & Kumpulkan
+                    </button>
+                </div>
+            </aside>
+        </main>
+    </section>
+
+    <!-- ==================== HALAMAN 3: HASIL UJIAN ==================== -->
+    <section id="result-screen" class="hidden flex-1 flex items-center justify-center p-4 bg-slate-100">
+        <div class="bg-white w-full max-w-lg rounded-2xl shadow-xl border border-slate-200 overflow-hidden text-center">
+            <div class="bg-teal-700 p-6 text-white">
+                <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <h2 class="text-2xl font-bold">Tryout Telah Selesai</h2>
+                <p id="result-student-identity" class="text-teal-100 text-sm mt-1">Nama Siswa • Kelas</p>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+                <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Nilai Akhir Anda</p>
+                    <div id="result-score" class="text-5xl font-extrabold text-teal-700 my-2">0</div>
+                    <p id="result-submit-reason" class="text-xs text-slate-500">Dikumpulkan secara manual oleh peserta</p>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                    <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                        <p class="text-xs text-emerald-700 font-medium">Benar</p>
+                        <p id="result-correct" class="text-xl font-bold text-emerald-800 mt-0.5">0</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+                        <p class="text-xs text-rose-700 font-medium">Salah</p>
+                        <p id="result-wrong" class="text-xl font-bold text-rose-800 mt-0.5">0</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-100 border border-slate-200">
+                        <p class="text-xs text-slate-600 font-medium">Kosong</p>
+                        <p id="result-empty" class="text-xl font-bold text-slate-700 mt-0.5">0</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                        <p class="text-xs text-amber-700 font-medium">Pelanggaran</p>
+                        <p id="result-violations" class="text-xl font-bold text-amber-800 mt-0.5">0</p>
+                    </div>
+                </div>
+
+                <div id="sync-status" class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 text-sm flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5 animate-spin text-blue-600" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
+                    <span>Mengirim hasil ujian ke server guru...</span>
+                </div>
+
+                <p class="text-xs text-slate-400">
+                    Demi menjaga kerahasiaan bank soal, rincian kunci jawaban dan pembahasan tidak ditampilkan.
+                </p>
+
+                <button onclick="resetToLogin()" class="px-5 py-2.5 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-50 text-xs font-semibold transition">
+                    Ulangi Simulasi (Reset)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MODAL PERINGATAN ANTI-CHEAT ==================== -->
+    <div id="cheat-modal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white max-w-md w-full rounded-2xl shadow-2xl border-2 border-rose-500 overflow-hidden">
+            <div class="bg-rose-600 p-4 text-white flex items-center gap-3">
+                <svg class="w-8 h-8 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                <div>
+                    <h3 class="font-bold text-lg">PERINGATAN PELANGGARAN!</h3>
+                    <p class="text-rose-100 text-xs">Aktivitas mencurigakan terdeteksi sistem</p>
+                </div>
+            </div>
+            <div class="p-6 space-y-4">
+                <p id="cheat-reason-text" class="text-slate-700 font-medium text-sm leading-relaxed">
+                    Anda terdeteksi keluar dari mode layar penuh atau berpindah tab.
+                </p>
+                <div class="p-3 bg-rose-50 border border-rose-200 rounded-lg text-center">
+                    <span class="text-xs text-rose-700 uppercase font-bold">Total Pelanggaran Tercatat</span>
+                    <p class="text-2xl font-extrabold text-rose-700 mt-0.5"><span id="modal-violation-count">1</span> / 10</p>
+                </div>
+                <p class="text-xs text-slate-500">
+                    Jika mencapai <strong>10 kali pelanggaran</strong>, sistem akan otomatis menghentikan dan mengumpulkan ujian Anda.
+                </p>
+                <button onclick="closeCheatModal()"
+                    class="w-full py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl transition">
+                    Saya Mengerti & Kembali ke Ujian
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL KONFIRMASI SUBMIT ==================== -->
+    <div id="submit-modal" class="hidden fixed inset-0 z-40 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white max-w-md w-full rounded-2xl shadow-xl p-6 space-y-4">
+            <h3 class="text-xl font-bold text-slate-800">Konfirmasi Pengumpulan Ujian</h3>
+            <p id="submit-summary-text" class="text-sm text-slate-600 leading-relaxed">
+                Apakah Anda yakin ingin mengakhiri dan mengumpulkan jawaban ujian sekarang?
+            </p>
+            <div class="flex items-center justify-end gap-3 pt-2">
+                <button onclick="closeSubmitModal()" class="px-4 py-2.5 rounded-lg border border-slate-300 text-slate-700 font-medium text-sm hover:bg-slate-50">
+                    Batal, Kembali
+                </button>
+                <button onclick="finishExam('Dikumpulkan secara manual oleh peserta')" class="px-5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm">
+                    Ya, Kumpulkan Sekarang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL LIGHTBOX / ZOOM GAMBAR ==================== -->
+    <div id="lightbox-modal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4 cursor-zoom-out">
+        <button onclick="closeLightbox()" class="absolute top-4 right-4 text-white bg-white/20 hover:bg-white/30 rounded-full p-2">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <img id="lightbox-img" src="" alt="Perbesaran Gambar" class="max-w-full max-h-[90vh] rounded-lg shadow-2xl object-contain">
+    </div>
+
+    <!-- ==================== SCRIPT LOGIKA & BANK SOAL ==================== -->
+    <script>
+        const EXAM_CONFIG = {
+            validToken: "KIMIA2026",
+            durationMinutes: 90,
+            maxViolations: 10,
+            appsScriptUrl: "https://script.google.com/macros/s/AKfycbw72hp6H48kJ5bQpMql3eoKPsKqmGVgQxy6tB8RforRmU_13E_pbIPU67FQh2MFZguqCw/exec"
+        };
+
+        const questionBank = [
+            {
+                id: 1,
+                stimulus: "Molekul H<sub>2</sub>O dan CO<sub>2</sub> sama-sama tersusun atas tiga atom dengan satu atom pusat. Berdasarkan teori VSEPR, geometri molekul dirumuskan sebagai AX<sub>n</sub>E<sub>m</sub> (X = pasangan elektron ikatan, E = pasangan elektron bebas). Diketahui nomor atom H = 1, C = 6, dan O = 8.",
+                question: "Notasi tipe VSEPR dan bentuk geometri molekul untuk H<sub>2</sub>O serta CO<sub>2</sub> secara berurutan adalah ...",
+                options: [
+                    "AX<sub>2</sub> (bengkok) dan AX<sub>2</sub> (linear)",
+                    "AX<sub>2</sub>E (bengkok) dan AX<sub>2</sub> (linear)",
+                    "AX<sub>2</sub>E<sub>2</sub> (bengkok) dan AX<sub>2</sub> (linear)",
+                    "AX<sub>2</sub>E<sub>2</sub> (bengkok) dan AX<sub>2</sub>E (linear)",
+                    "AX<sub>2</sub>E<sub>2</sub> (bengkok) dan AX<sub>2</sub>E<sub>2</sub> (linear)"
+                ],
+                answer: 2
+            },
+            {
+                id: 2,
+                stimulus: "Suatu molekul senyawa kovalen biner memiliki 4 pasangan elektron ikatan (PEI) dan 1 pasangan elektron bebas (PEB) pada atom pusatnya sehingga membentuk notasi domain elektron AX<sub>4</sub>E.",
+                question: "Bentuk geometri molekul yang sesuai untuk susunan domain elektron AX<sub>4</sub>E tersebut adalah ...",
+                options: [
+                    "Tetrahedral",
+                    "Segiempat datar",
+                    "Piramida segitiga",
+                    "Jungkat-jungkit (bidang empat)",
+                    "Bentuk T"
+                ],
+                answer: 3
+            },
+            {
+                id: 3,
+                stimulus: "Senyawa boron trifluorida (BF<sub>3</sub>) sering digunakan sebagai katalis asam Lewis. Atom B (nomor atom 5) mengalami promosi elektron dari keadaan dasar 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>1</sup> agar dapat mengikat tiga atom F.",
+                question: "Jenis orbital hibrida atom pusat B dan bentuk geometri molekul BF<sub>3</sub> yang terbentuk adalah ...",
+                options: [
+                    "sp, linear",
+                    "sp<sup>2</sup>, segitiga datar",
+                    "sp<sup>2</sup>, bentuk V",
+                    "sp<sup>3</sup>, piramida segitiga",
+                    "sp<sup>3</sup>, tetrahedral"
+                ],
+                answer: 1
+            },
+            {
+                id: 4,
+                stimulus: "Gas hidrogen sulfida (H<sub>2</sub>S) memiliki atom pusat belerang (nomor atom 16) yang berikatan kovalen dengan dua atom hidrogen (nomor atom 1).",
+                question: "Pernyataan yang paling tepat menggambarkan geometri dan sifat kepolaran molekul H<sub>2</sub>S adalah ...",
+                options: [
+                    "Berbentuk linear dengan sudut ikatan 180&deg; dan bersifat nonpolar",
+                    "Berbentuk huruf V (AX<sub>2</sub>E<sub>2</sub>) dan bersifat polar karena momen dipol tidak saling meniadakan",
+                    "Berbentuk piramida segitiga (AX<sub>3</sub>E) dan bersifat polar",
+                    "Berbentuk huruf V (AX<sub>2</sub>E<sub>2</sub>) namun bersifat nonpolar karena kedua ikatan H&ndash;S identik",
+                    "Tidak memiliki pasangan elektron bebas pada atom pusat S"
+                ],
+                answer: 1
+            },
+            {
+                id: 5,
+                stimulus: "Padatan iodin (I<sub>2</sub>) sukar larut di dalam air, tetapi sangat mudah larut dalam pelarut karbon tetraklorida (CCl<sub>4</sub>) maupun etanol (C<sub>2</sub>H<sub>5</sub>OH).",
+                question: "Alasan utama I<sub>2</sub> mudah larut dalam CCl<sub>4</sub> tetapi sukar larut dalam air adalah ...",
+                options: [
+                    "I<sub>2</sub> dan CCl<sub>4</sub> sama-sama nonpolar sehingga membentuk gaya dispersi London yang sejenis",
+                    "Ikatan kovalen I&ndash;I terputus menjadi ion-ion ketika dicampurkan ke dalam air",
+                    "Interaksi antara air dan I<sub>2</sub> jauh lebih kuat daripada ikatan hidrogen antarmolekul air",
+                    "CCl<sub>4</sub> memiliki ikatan hidrogen yang mampu menarik molekul I<sub>2</sub>",
+                    "I<sub>2</sub> bersifat ionik sehingga hanya larut dalam pelarut organik"
+                ],
+                answer: 0
+            },
+            {
+                id: 6,
+                stimulus: `Perhatikan rumus struktur senyawa alkana bercabang berikut:<br>
+                CH<sub>3</sub> &ndash; C(CH<sub>3</sub>)<sub>2</sub> &ndash; CH<sub>2</sub> &ndash; CH<sub>2</sub> &ndash; CH(C<sub>2</sub>H<sub>5</sub>) &ndash; CH<sub>2</sub> &ndash; CH<sub>3</sub>`,
+                question: "Jumlah atom karbon primer, sekunder, tersier, dan kuartener secara berurutan dalam struktur tersebut adalah ...",
+                options: [
+                    "5, 4, 1, 1",
+                    "5, 3, 2, 1",
+                    "4, 4, 1, 2",
+                    "6, 3, 1, 1",
+                    "5, 4, 2, 0"
+                ],
+                answer: 0
+            },
+            {
+                id: 7,
+                stimulus: `Perhatikan kembali struktur senyawa alkana pada soal sebelumnya:<br>
+                CH<sub>3</sub> &ndash; C(CH<sub>3</sub>)<sub>2</sub> &ndash; CH<sub>2</sub> &ndash; CH<sub>2</sub> &ndash; CH(C<sub>2</sub>H<sub>5</sub>) &ndash; CH<sub>2</sub> &ndash; CH<sub>3</sub>`,
+                question: "Berdasarkan aturan tata nama IUPAC, nama yang tepat untuk senyawa alkana tersebut adalah ...",
+                options: [
+                    "3-etil-6,6-dimetilheptana",
+                    "5-etil-2,2-dimetilheptana",
+                    "4-etil-2,2-dimetilheptana",
+                    "5-etil-2-metilheptana",
+                    "3-etil-2,2-dimetilheptana"
+                ],
+                answer: 1
+            },
+            {
+                id: 8,
+                stimulus: "Senyawa alkena dengan rumus molekul C<sub>4</sub>H<sub>8</sub> (butena) memiliki beberapa variasi isomer rangka, posisi, maupun geometri.",
+                question: "Manakah di antara struktur berikut yang BUKAN merupakan isomer dari C<sub>4</sub>H<sub>8</sub>?",
+                options: [
+                    "CH<sub>2</sub>=CH&ndash;CH<sub>2</sub>&ndash;CH<sub>3</sub> (1-butena)",
+                    "<em>cis</em>-2-butena",
+                    "<em>trans</em>-2-butena",
+                    "2-metilpropena",
+                    "2-metilbutana"
+                ],
+                answer: 4
+            },
+            {
+                id: 9,
+                stimulus: "Gas metana bereaksi dengan gas klorin di bawah paparan sinar ultraviolet menurut persamaan:<br>CH<sub>4</sub>(g) + Cl<sub>2</sub>(g) &rarr; CH<sub>3</sub>Cl(g) + HCl(g)",
+                question: "Jenis reaksi kimia dan peran sinar ultraviolet pada persamaan di atas adalah ...",
+                options: [
+                    "Reaksi adisi; sinar UV berfungsi menurunkan tekanan gas",
+                    "Reaksi eliminasi; sinar UV berfungsi mengikat gas HCl",
+                    "Reaksi substitusi; sinar UV memecah molekul Cl<sub>2</sub> menjadi radikal bebas Cl&bull; yang reaktif",
+                    "Reaksi oksidasi; sinar UV mengubah metana menjadi senyawa tak jenuh",
+                    "Reaksi polimerisasi; sinar UV menggabungkan rantai karbon"
+                ],
+                answer: 2
+            },
+            {
+                id: 10,
+                stimulus: "Minyak mentah dipisahkan melalui menara distilasi bertingkat berdasarkan perbedaan titik didih masing-masing fraksi hidrokarbon.",
+                question: "Pasangan fraksi minyak bumi beserta karakteristik dan kegunaannya yang paling tepat adalah ...",
+                options: [
+                    "Bensin &ndash; rantai karbon sangat panjang (C<sub>25</sub>&ndash;C<sub>30</sub>) dan titik didih tinggi",
+                    "Minyak pelumas &ndash; berupa gas ringan di puncak menara dengan titik didih terendah",
+                    "Solar &ndash; memiliki rentang rantai C<sub>14</sub>&ndash;C<sub>18</sub> dan digunakan untuk bahan bakar mesin diesel",
+                    "Gas LPG &ndash; memiliki titik didih lebih tinggi daripada kerosin",
+                    "Aspal &ndash; memiliki rantai karbon lebih pendek daripada solar dan mudah menguap"
+                ],
+                answer: 2
+            },
+            {
+                id: 11,
+                stimulus: "Di laboratorium, pelarutan kristal amonium klorida (NH<sub>4</sub>Cl) ke dalam air menyebabkan dinding gelas kimia terasa dingin. Sementara itu, di lingkungan terjadi peristiwa es batu mencair, besi berkarat, kayu terbakar, dan uap air mengembun.",
+                question: "Kelompok peristiwa yang tergolong sebagai proses endoterm adalah ...",
+                options: [
+                    "Perkaratan besi dan pembakaran kayu",
+                    "Pelarutan kristal NH<sub>4</sub>Cl dalam air dan pencairan es batu",
+                    "Pengembunan uap air dan pelarutan kristal NH<sub>4</sub>Cl dalam air",
+                    "Pembakaran kayu dan pengembunan uap air",
+                    "Pencairan es batu dan perkaratan besi"
+                ],
+                answer: 1
+            },
+            {
+                id: 12,
+                stimulus: "Persamaan termokimia pembakaran sempurna gas metana dituliskan sebagai berikut:<br>CH<sub>4</sub>(g) + 2O<sub>2</sub>(g) &rarr; CO<sub>2</sub>(g) + 2H<sub>2</sub>O(l) &nbsp;&nbsp; &Delta;H = &minus;890 kJ",
+                question: "Interpretasi yang paling akurat berdasarkan persamaan termokimia tersebut adalah ...",
+                options: [
+                    "Pembakaran 1 mol gas CH<sub>4</sub> menyerap kalor sebesar 890 kJ dari lingkungan",
+                    "Total entalpi produk (CO<sub>2</sub> dan H<sub>2</sub>O) lebih besar daripada entalpi reaktan",
+                    "Pembakaran 0,5 mol gas CH<sub>4</sub> melepaskan kalor sebesar 445 kJ ke lingkungan",
+                    "Penguraian 1 mol CO<sub>2</sub> dan 2 mol H<sub>2</sub>O menjadi CH<sub>4</sub> dan O<sub>2</sub> melepaskan 890 kJ",
+                    "Pembakaran 2 mol gas CH<sub>4</sub> melepaskan kalor sebesar 445 kJ"
+                ],
+                answer: 2
+            },
+            {
+                id: 13,
+                stimulus: "Pada tahap proses Kontak pembuatan asam sulfat, terjadi reaksi oksidasi belerang dioksida:<br>2SO<sub>2</sub>(g) + O<sub>2</sub>(g) &rarr; 2SO<sub>3</sub>(g) &nbsp;&nbsp; &Delta;H = &minus;198 kJ",
+                question: "Jika di dalam reaktor terbentuk 1 mol gas SO<sub>3</sub>, besarnya kalor yang terlibat adalah ...",
+                options: [
+                    "Dilepaskan kalor sebesar 198 kJ",
+                    "Dilepaskan kalor sebesar 99 kJ",
+                    "Diserap kalor sebesar 99 kJ",
+                    "Diserap kalor sebesar 198 kJ",
+                    "Dilepaskan kalor sebesar 396 kJ"
+                ],
+                answer: 1
+            },
+            {
+                id: 14,
+                stimulus: "Perhatikan persamaan termokimia berikut:<br>C<sub>2</sub>H<sub>5</sub>OH(l) + 3O<sub>2</sub>(g) &rarr; 2CO<sub>2</sub>(g) + 3H<sub>2</sub>O(l) &nbsp;&nbsp; &Delta;H = &minus;1.368 kJ",
+                question: "Berdasarkan koefisien dan jenis pereaksinya, harga &Delta;H pada persamaan tersebut menyatakan ...",
+                options: [
+                    "Entalpi pembentukan standar (&Delta;H&deg;<sub>f</sub>) etanol",
+                    "Entalpi penguraian standar (&Delta;H&deg;<sub>d</sub>) etanol",
+                    "Entalpi pembakaran standar (&Delta;H&deg;<sub>c</sub>) etanol",
+                    "Entalpi netralisasi standar (&Delta;H&deg;<sub>n</sub>) air",
+                    "Entalpi atomisasi etanol"
+                ],
+                answer: 2
+            },
+            {
+                id: 15,
+                stimulus: "Sebanyak 50 mL larutan KOH 1 M direaksikan dengan 50 mL larutan HNO<sub>3</sub> 1 M di dalam kalorimeter sederhana. Suhu larutan naik dari 26&deg;C menjadi 32,5&deg;C. Diketahui massa jenis larutan = 1 g/mL dan kalor jenis larutan = 4,2 J g<sup>&minus;1</sup> &deg;C<sup>&minus;1</sup>.",
+                question: "Besarnya perubahan entalpi netralisasi (&Delta;H<sub>n</sub>) per mol H<sub>2</sub>O yang terbentuk adalah ...",
+                options: [
+                    "&minus;2,73 kJ/mol",
+                    "&minus;27,3 kJ/mol",
+                    "&minus;54,6 kJ/mol",
+                    "+54,6 kJ/mol",
+                    "&minus;109,2 kJ/mol"
+                ],
+                answer: 2
+            },
+            {
+                id: 16,
+                stimulus: `Diketahui data entalpi pembentukan standar (&Delta;H&deg;<sub>f</sub>):<br>
+                &bull; C<sub>2</sub>H<sub>6</sub>(g) = &minus;85 kJ/mol<br>
+                &bull; CO<sub>2</sub>(g) = &minus;394 kJ/mol<br>
+                &bull; H<sub>2</sub>O(l) = &minus;286 kJ/mol`,
+                question: "Perubahan entalpi (&Delta;H) untuk reaksi pembakaran 1 mol gas etana: C<sub>2</sub>H<sub>6</sub>(g) + 3,5O<sub>2</sub>(g) &rarr; 2CO<sub>2</sub>(g) + 3H<sub>2</sub>O(l) adalah ...",
+                options: [
+                    "&minus;1.561 kJ",
+                    "&minus;1.731 kJ",
+                    "&minus;595 kJ",
+                    "+1.561 kJ",
+                    "&minus;1.124 kJ"
+                ],
+                answer: 0
+            },
+            {
+                id: 17,
+                stimulus: `Diketahui data energi ikatan rata-rata:<br>
+                &bull; C&ndash;C = 348 kJ/mol &nbsp;|&nbsp; C&ndash;H = 413 kJ/mol<br>
+                &bull; O=O = 495 kJ/mol &nbsp;|&nbsp; C=O = 799 kJ/mol<br>
+                &bull; O&ndash;H = 463 kJ/mol`,
+                question: "Harga perubahan entalpi (&Delta;H) reaksi C<sub>2</sub>H<sub>6</sub>(g) + 3,5O<sub>2</sub>(g) &rarr; 2CO<sub>2</sub>(g) + 3H<sub>2</sub>O(g) berdasarkan data energi ikatan tersebut adalah ...",
+                options: [
+                    "&minus;1.415 kJ",
+                    "&minus;1.318 kJ",
+                    "&minus;1.032 kJ",
+                    "+1.032 kJ",
+                    "+1.415 kJ"
+                ],
+                answer: 0
+            },
+            {
+                id: 18,
+                stimulus: `Diketahui dua tahapan reaksi pembentukan gas SO<sub>3</sub>:<br>
+                &bull; 2S(s) + 3O<sub>2</sub>(g) &rarr; 2SO<sub>2</sub>(g) + O<sub>2</sub>(g) &nbsp;&nbsp; &Delta;H<sub>3</sub> = &minus;594 kJ<br>
+                &bull; 2SO<sub>2</sub>(g) + O<sub>2</sub>(g) &rarr; 2SO<sub>3</sub>(g) &nbsp;&nbsp; &Delta;H<sub>1</sub> = &minus;198 kJ`,
+                question: "Berdasarkan hukum Hess, perubahan entalpi total (&Delta;H<sub>2</sub>) untuk reaksi langsung 2S(s) + 3O<sub>2</sub>(g) &rarr; 2SO<sub>3</sub>(g) adalah ...",
+                options: [
+                    "+396 kJ",
+                    "&minus;396 kJ",
+                    "&minus;792 kJ",
+                    "+792 kJ",
+                    "&minus;297 kJ"
+                ],
+                answer: 2
+            },
+            {
+                id: 19,
+                stimulus: `Belerang memiliki dua bentuk alotrop dengan data pembakaran berikut:<br>
+                1) S(rombik) + O<sub>2</sub>(g) &rarr; SO<sub>2</sub>(g) &nbsp;&nbsp; &Delta;H<sub>1</sub> = &minus;296,8 kJ<br>
+                2) S(monoklin) + O<sub>2</sub>(g) &rarr; SO<sub>2</sub>(g) &nbsp;&nbsp; &Delta;H<sub>2</sub> = &minus;297,1 kJ`,
+                question: "Perubahan entalpi untuk transformasi 1 mol belerang rombik menjadi 1 mol belerang monoklin, S(rombik) &rarr; S(monoklin), adalah ...",
+                options: [
+                    "&minus;593,9 kJ/mol",
+                    "&minus;0,3 kJ/mol",
+                    "+0,3 kJ/mol",
+                    "+593,9 kJ/mol",
+                    "+296,8 kJ/mol"
+                ],
+                answer: 2
+            },
+            {
+                id: 20,
+                stimulus: `Pada reaksi H<sub>2</sub>(g) + I<sub>2</sub>(g) &rarr; 2HI(g), diamati tiga kondisi tumbukan partikel:<br>
+                <table class="stimulus-table">
+                    <thead><tr><th>Tumbukan</th><th>Energi Tumbukan</th><th>Orientasi Partikel</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>&ge; E<sub>a</sub></td><td>Tepat</td></tr>
+                        <tr><td>2</td><td>&ge; E<sub>a</sub></td><td>Tidak tepat</td></tr>
+                        <tr><td>3</td><td>&lt; E<sub>a</sub></td><td>Tepat</td></tr>
+                    </tbody>
+                </table>`,
+                question: "Berdasarkan teori tumbukan, peristiwa yang menghasilkan reaksi kimia (tumbukan efektif) ditunjukkan oleh ...",
+                options: [
+                    "Tumbukan 2, karena energinya sudah melampaui energi aktivasi",
+                    "Tumbukan 1, karena energi tumbukan &ge; E<sub>a</sub> dan orientasi partikel tepat",
+                    "Tumbukan 3, karena orientasi tumbukan sudah sejajar dan tepat",
+                    "Tumbukan 2 dan 3, karena masing-masing memenuhi salah satu syarat",
+                    "Semua tumbukan menghasilkan produk HI dengan laju berbeda"
+                ],
+                answer: 1
+            },
+            {
+                id: 21,
+                stimulus: "Sebanyak 5 gram padatan CaCO<sub>3</sub> direaksikan dengan 50 mL larutan HCl 1 M pada suhu 27&deg;C dalam tiga wadah berbeda: Gelas I berisi kepingan besar, Gelas II berisi butiran sedang, dan Gelas III berisi serbuk halus.",
+                question: "Reaksi pembentukan gas CO<sub>2</sub> yang berlangsung paling cepat terjadi pada ...",
+                options: [
+                    "Gelas I, karena partikel kepingan saling berdekatan",
+                    "Gelas II, karena butiran memiliki energi aktivasi paling rendah",
+                    "Gelas III, karena serbuk memiliki luas permukaan bidang sentuh paling besar sehingga frekuensi tumbukan tertinggi",
+                    "Ketiga gelas memiliki laju sama karena massa CaCO<sub>3</sub> dan konsentrasi HCl sama",
+                    "Gelas I, karena larutan HCl lebih mudah menembus kepingan padat"
+                ],
+                answer: 2
+            },
+            {
+                id: 22,
+                stimulus: "Dalam suatu reaksi kimia yang berlangsung lambat, ditambahkan sejumlah kecil katalis untuk mempercepat tercapainya produk tanpa ikut terkonsumsi secara permanen.",
+                question: "Fungsi utama penambahan katalis dalam diagram profil energi reaksi adalah ...",
+                options: [
+                    "Menurunkan harga perubahan entalpi (&Delta;H) reaksi agar lebih eksoterm",
+                    "Menaikkan energi kinetik rata-rata molekul pereaksi",
+                    "Menyediakan jalur reaksi alternatif dengan energi aktivasi (E<sub>a</sub>) yang lebih rendah",
+                    "Meningkatkan jumlah mol produk yang dihasilkan pada akhir reaksi",
+                    "Menaikkan tingkat energi keadaan transisi (kompleks teraktivasi)"
+                ],
+                answer: 2
+            },
+            {
+                id: 23,
+                stimulus: `Data laju awal reaksi H<sub>2</sub>(g) + Br<sub>2</sub>(g) &rarr; 2HBr(g) pada suhu tetap:<br>
+                <table class="stimulus-table">
+                    <thead><tr><th>Percobaan</th><th>[H<sub>2</sub>] (M)</th><th>[Br<sub>2</sub>] (M)</th><th>Laju (M/s)</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>0,10</td><td>0,10</td><td>2,4 &times; 10<sup>&minus;3</sup></td></tr>
+                        <tr><td>2</td><td>0,20</td><td>0,10</td><td>4,8 &times; 10<sup>&minus;3</sup></td></tr>
+                        <tr><td>3</td><td>0,20</td><td>0,40</td><td>1,92 &times; 10<sup>&minus;2</sup></td></tr>
+                    </tbody>
+                </table>`,
+                question: "Berdasarkan tabel percobaan tersebut, pernyataan yang benar mengenai orde reaksi adalah ...",
+                options: [
+                    "Orde reaksi terhadap H<sub>2</sub> = 2 dan orde terhadap Br<sub>2</sub> = 1",
+                    "Orde reaksi total adalah 3",
+                    "Jika [H<sub>2</sub>] dinaikkan 3 kali lipat pada [Br<sub>2</sub>] tetap, laju menjadi 9 kali semula",
+                    "Orde reaksi terhadap H<sub>2</sub> = 1 dan orde terhadap Br<sub>2</sub> = 1",
+                    "Jika konsentrasi kedua pereaksi dinaikkan 2 kali semula, laju menjadi 8 kali semula"
+                ],
+                answer: 3
+            },
+            {
+                id: 24,
+                stimulus: `Data eksperimen untuk reaksi 2NO(g) + 2H<sub>2</sub>(g) &rarr; N<sub>2</sub>(g) + 2H<sub>2</sub>O(g) pada suhu 800&deg;C:<br>
+                <table class="stimulus-table">
+                    <thead><tr><th>Percobaan</th><th>[NO] (M)</th><th>[H<sub>2</sub>] (M)</th><th>Laju (M s<sup>&minus;1</sup>)</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>0,10</td><td>0,10</td><td>1,5 &times; 10<sup>&minus;3</sup></td></tr>
+                        <tr><td>2</td><td>0,30</td><td>0,10</td><td>1,35 &times; 10<sup>&minus;2</sup></td></tr>
+                        <tr><td>3</td><td>0,30</td><td>0,20</td><td>2,70 &times; 10<sup>&minus;2</sup></td></tr>
+                    </tbody>
+                </table>`,
+                question: "Persamaan hukum laju reaksi dan nilai tetapan laju (k) yang tepat adalah ...",
+                options: [
+                    "v = k [NO]<sup>2</sup> [H<sub>2</sub>] ; k = 1,5 M<sup>&minus;2</sup> s<sup>&minus;1</sup>",
+                    "v = k [NO]<sup>2</sup> [H<sub>2</sub>] ; k = 0,15 M<sup>&minus;2</sup> s<sup>&minus;1</sup>",
+                    "v = k [NO] [H<sub>2</sub>]<sup>2</sup> ; k = 1,5 M<sup>&minus;2</sup> s<sup>&minus;1</sup>",
+                    "v = k [NO]<sup>2</sup> [H<sub>2</sub>]<sup>2</sup> ; k = 15 M<sup>&minus;3</sup> s<sup>&minus;1</sup>",
+                    "v = k [NO] [H<sub>2</sub>] ; k = 0,15 M<sup>&minus;1</sup> s<sup>&minus;1</sup>"
+                ],
+                answer: 0
+            },
+            {
+                id: 25,
+                stimulus: `Data laju reaksi iodinasi aseton: CH<sub>3</sub>COCH<sub>3</sub>(aq) + I<sub>2</sub>(aq) &rarr; CH<sub>3</sub>COCH<sub>2</sub>I(aq) + HI(aq)<br>
+                <table class="stimulus-table">
+                    <thead><tr><th>Percobaan</th><th>[CH<sub>3</sub>COCH<sub>3</sub>] (M)</th><th>[I<sub>2</sub>] (M)</th><th>Laju (M/s)</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>0,10</td><td>0,05</td><td>4,0 &times; 10<sup>&minus;5</sup></td></tr>
+                        <tr><td>2</td><td>0,20</td><td>0,05</td><td>8,0 &times; 10<sup>&minus;5</sup></td></tr>
+                        <tr><td>3</td><td>0,20</td><td>0,15</td><td>8,0 &times; 10<sup>&minus;5</sup></td></tr>
+                    </tbody>
+                </table>`,
+                question: "Besarnya laju reaksi apabila [CH<sub>3</sub>COCH<sub>3</sub>] = 0,40 M dan [I<sub>2</sub>] = 0,25 M adalah ...",
+                options: [
+                    "1,6 &times; 10<sup>&minus;4</sup> M/s",
+                    "2,0 &times; 10<sup>&minus;4</sup> M/s",
+                    "4,0 &times; 10<sup>&minus;4</sup> M/s",
+                    "8,0 &times; 10<sup>&minus;4</sup> M/s",
+                    "1,6 &times; 10<sup>&minus;3</sup> M/s"
+                ],
+                answer: 0
+            }
+        ];
+
+        let state = {
+            studentName: "",
+            studentClass: "",
+            currentIndex: 0,
+            answers: new Array(questionBank.length).fill(null),
+            flagged: new Array(questionBank.length).fill(false),
+            violations: 0,
+            violationLogs: [],
+            timeLeftSeconds: EXAM_CONFIG.durationMinutes * 60,
+            timerInterval: null,
+            isExamActive: false,
+            isSubmitted: false
+        };
+
+        let antiCheatBound = false;
+
+        document.getElementById("login-form").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById("student-name").value.trim();
+            const classInput = document.getElementById("student-class").value;
+            const tokenInput = document.getElementById("exam-token").value.trim().toUpperCase();
+            const errorBox = document.getElementById("login-error");
+
+            if (!nameInput || !classInput) {
+                errorBox.textContent = "Harap lengkapi Nama Lengkap dan Kelas Anda.";
+                errorBox.classList.remove("hidden");
+                return;
+            }
+
+            if (tokenInput !== EXAM_CONFIG.validToken) {
+                errorBox.textContent = "Token ujian tidak valid! Pastikan Anda memasukkan token yang benar (KIMIA2026).";
+                errorBox.classList.remove("hidden");
+                return;
+            }
+
+            errorBox.classList.add("hidden");
+            state.studentName = nameInput;
+            state.studentClass = classInput;
+
+            try {
+                if (document.documentElement.requestFullscreen) {
+                    await document.documentElement.requestFullscreen();
+                } else if (document.documentElement.webkitRequestFullscreen) {
+                    await document.documentElement.webkitRequestFullscreen();
+                }
+            } catch (err) {
+                // Fullscreen ditangani secara anggun jika diblokir sandbox preview
+            }
+
+            startExam();
+        });
+
+        function startExam() {
+            state.isExamActive = true;
+            state.isSubmitted = false;
+            state.currentIndex = 0;
+            state.answers = new Array(questionBank.length).fill(null);
+            state.flagged = new Array(questionBank.length).fill(false);
+            state.violations = 0;
+            state.violationLogs = [];
+            state.timeLeftSeconds = EXAM_CONFIG.durationMinutes * 60;
+
+            document.getElementById("violation-counter").textContent = "0";
+            document.getElementById("login-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById("exam-screen").classList.remove("hidden");
+            document.getElementById("header-student-info").textContent = `Peserta: ${state.studentName} | Kelas: ${state.studentClass}`;
+
+            renderNavGrid();
+            renderQuestion(0);
+            startTimer();
+            if (!antiCheatBound) {
+                setupAntiCheat();
+                antiCheatBound = true;
+            }
+        }
+
+        function resetToLogin() {
+            document.getElementById("result-screen").classList.add("hidden");
+            document.getElementById("login-screen").classList.remove("hidden");
+        }
+
+        function renderQuestion(index) {
+            state.currentIndex = index;
+            const q = questionBank[index];
+            const optionLetters = ["A", "B", "C", "D", "E"];
+
+            document.getElementById("current-q-num").textContent = index + 1;
+            const statusBadge = document.getElementById("q-status-badge");
+            if (state.flagged[index]) {
+                statusBadge.textContent = "Ragu-ragu";
+                statusBadge.className = "text-xs font-semibold px-2.5 py-1 rounded bg-amber-100 text-amber-800";
+            } else if (state.answers[index] !== null) {
+                statusBadge.textContent = "Sudah Dijawab";
+                statusBadge.className = "text-xs font-semibold px-2.5 py-1 rounded bg-emerald-100 text-emerald-800";
+            } else {
+                statusBadge.textContent = "Belum Dijawab";
+                statusBadge.className = "text-xs font-medium px-2.5 py-1 rounded bg-slate-100 text-slate-600";
+            }
+
+            const stimulusEl = document.getElementById("stimulus-container");
+            if (q.stimulus && q.stimulus.trim() !== "") {
+                stimulusEl.innerHTML = q.stimulus;
+                stimulusEl.classList.remove("hidden");
+            } else {
+                stimulusEl.innerHTML = "";
+                stimulusEl.classList.add("hidden");
+            }
+
+            document.getElementById("question-text").innerHTML = q.question;
+
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+
+            q.options.forEach((opt, optIdx) => {
+                const isSelected = state.answers[index] === optIdx;
+                const btn = document.createElement("div");
+                btn.className = `p-3.5 sm:p-4 rounded-xl border-2 cursor-pointer transition flex items-start gap-3.5 ${
+                    isSelected 
+                    ? "border-teal-600 bg-teal-50/70 shadow-sm" 
+                    : "border-slate-200 hover:border-teal-300 hover:bg-slate-50"
+                }`;
+                btn.onclick = (e) => {
+                    if (e.target.tagName === "IMG") return;
+                    selectOption(optIdx);
+                };
+
+                btn.innerHTML = `
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm shrink-0 transition ${
+                        isSelected ? "bg-teal-600 text-white" : "bg-slate-100 text-slate-700 border border-slate-300"
+                    }">
+                        ${optionLetters[optIdx]}
+                    </div>
+                    <div class="flex-1 text-sm sm:text-base text-slate-800 pt-1 option-content leading-relaxed">
+                        ${opt}
+                    </div>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById("flag-checkbox").checked = state.flagged[index];
+            document.getElementById("btn-prev").disabled = (index === 0);
+            
+            const nextBtn = document.getElementById("btn-next");
+            if (index === questionBank.length - 1) {
+                nextBtn.innerHTML = `Selesai <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>`;
+                nextBtn.onclick = openSubmitModal;
+            } else {
+                nextBtn.innerHTML = `Selanjutnya <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>`;
+                nextBtn.onclick = () => navigateQuestion(1);
+            }
+
+            bindImageZoom();
+            updateNavGridUI();
+        }
+
+        function selectOption(optIdx) {
+            state.answers[state.currentIndex] = optIdx;
+            renderQuestion(state.currentIndex);
+        }
+
+        function toggleFlag() {
+            state.flagged[state.currentIndex] = document.getElementById("flag-checkbox").checked;
+            renderQuestion(state.currentIndex);
+        }
+
+        function navigateQuestion(step) {
+            const newIdx = state.currentIndex + step;
+            if (newIdx >= 0 && newIdx < questionBank.length) {
+                renderQuestion(newIdx);
+            }
+        }
+
+        function renderNavGrid() {
+            const grid = document.getElementById("question-nav-grid");
+            grid.innerHTML = "";
+            questionBank.forEach((_, idx) => {
+                const btn = document.createElement("button");
+                btn.id = `nav-btn-${idx}`;
+                btn.textContent = idx + 1;
+                btn.onclick = () => renderQuestion(idx);
+                grid.appendChild(btn);
+            });
+            updateNavGridUI();
+        }
+
+        function updateNavGridUI() {
+            let answeredCount = 0;
+            let flaggedCount = 0;
+            let unansweredCount = 0;
+
+            questionBank.forEach((_, idx) => {
+                const btn = document.getElementById(`nav-btn-${idx}`);
+                const isCurrent = idx === state.currentIndex;
+                const isFlagged = state.flagged[idx];
+                const isAnswered = state.answers[idx] !== null;
+
+                let baseClass = "h-10 rounded-lg font-bold text-sm transition flex items-center justify-center ";
+                if (isCurrent) {
+                    baseClass += "ring-2 ring-offset-2 ring-teal-600 ";
+                }
+
+                if (isFlagged) {
+                    baseClass += "bg-amber-400 text-amber-950 border border-amber-500";
+                    flaggedCount++;
+                } else if (isAnswered) {
+                    baseClass += "bg-emerald-600 text-white border border-emerald-700";
+                    answeredCount++;
+                } else {
+                    baseClass += "bg-white text-slate-700 border border-slate-300 hover:bg-slate-100";
+                    unansweredCount++;
+                }
+
+                btn.className = baseClass;
+            });
+
+            document.getElementById("count-answered").textContent = answeredCount;
+            document.getElementById("count-flagged").textContent = flaggedCount;
+            document.getElementById("count-unanswered").textContent = unansweredCount;
+        }
+
+        function bindImageZoom() {
+            const images = document.querySelectorAll(".stimulus-content img, .option-content img");
+            images.forEach(img => {
+                img.onclick = (e) => {
+                    e.stopPropagation();
+                    document.getElementById("lightbox-img").src = img.src;
+                    document.getElementById("lightbox-modal").classList.remove("hidden");
+                };
+            });
+        }
+
+        function closeLightbox() {
+            document.getElementById("lightbox-modal").classList.add("hidden");
+        }
+
+        function startTimer() {
+            if (state.timerInterval) clearInterval(state.timerInterval);
+            updateTimerDisplay();
+            state.timerInterval = setInterval(() => {
+                state.timeLeftSeconds--;
+                updateTimerDisplay();
+
+                if (state.timeLeftSeconds <= 0) {
+                    clearInterval(state.timerInterval);
+                    finishExam("Waktu ujian habis (Auto-Submit)");
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const hrs = Math.floor(state.timeLeftSeconds / 3600);
+            const mins = Math.floor((state.timeLeftSeconds % 3600) / 60);
+            const secs = state.timeLeftSeconds % 60;
+
+            const formatted = [
+                String(hrs).padStart(2, "0"),
+                String(mins).padStart(2, "0"),
+                String(secs).padStart(2, "0")
+            ].join(":");
+
+            const displayEl = document.getElementById("timer-display");
+            const timerBox = document.getElementById("timer-box");
+            displayEl.textContent = formatted;
+
+            if (state.timeLeftSeconds <= 300) {
+                timerBox.classList.remove("bg-slate-800");
+                timerBox.classList.add("bg-rose-600", "animate-pulse");
+            } else {
+                timerBox.classList.add("bg-slate-800");
+                timerBox.classList.remove("bg-rose-600", "animate-pulse");
+            }
+        }
+
+        let lastViolationTime = 0;
+
+        function triggerViolation(reason) {
+            if (!state.isExamActive || state.isSubmitted) return;
+
+            const now = Date.now();
+            if (now - lastViolationTime < 1200) return;
+            lastViolationTime = now;
+
+            state.violations++;
+            const timestamp = new Date().toLocaleTimeString("id-ID");
+            state.violationLogs.push(`[${timestamp}] ${reason}`);
+
+            document.getElementById("violation-counter").textContent = state.violations;
+            document.getElementById("modal-violation-count").textContent = state.violations;
+            document.getElementById("cheat-reason-text").textContent = `Pelanggaran terdeteksi: ${reason}.`;
+
+            if (state.violations >= EXAM_CONFIG.maxViolations) {
+                document.getElementById("cheat-modal").classList.add("hidden");
+                finishExam(`Diskualifikasi / Auto-Submit karena mencapai batas maksimal ${EXAM_CONFIG.maxViolations} kali pelanggaran`);
+            } else {
+                document.getElementById("cheat-modal").classList.remove("hidden");
+            }
+        }
+
+        function closeCheatModal() {
+            document.getElementById("cheat-modal").classList.add("hidden");
+            if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            }
+        }
+
+        function setupAntiCheat() {
+            document.addEventListener("fullscreenchange", () => {
+                if (state.isExamActive && !state.isSubmitted && !document.fullscreenElement) {
+                    triggerViolation("Keluar dari mode layar penuh (Fullscreen)");
+                }
+            });
+
+            document.addEventListener("visibilitychange", () => {
+                if (state.isExamActive && !state.isSubmitted && document.hidden) {
+                    triggerViolation("Berpindah tab browser atau menyembunyikan jendela ujian");
+                }
+            });
+
+            window.addEventListener("blur", () => {
+                if (state.isExamActive && !state.isSubmitted) {
+                    triggerViolation("Membuka jendela atau aplikasi lain di luar layar ujian");
+                }
+            });
+
+            document.addEventListener("contextmenu", (e) => {
+                if (state.isExamActive && !state.isSubmitted) {
+                    e.preventDefault();
+                    triggerViolation("Mencoba membuka menu klik kanan");
+                }
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (!state.isExamActive || state.isSubmitted) return;
+
+                const isCtrlOrCmd = e.ctrlKey || e.metaKey;
+                const key = e.key.toLowerCase();
+
+                if (
+                    e.key === "F12" ||
+                    e.key === "PrintScreen" ||
+                    (e.altKey && e.key === "Tab") ||
+                    (isCtrlOrCmd && ["c", "v", "x", "u", "s", "p", "a"].includes(key)) ||
+                    (isCtrlOrCmd && e.shiftKey && ["i", "j", "c"].includes(key))
+                ) {
+                    e.preventDefault();
+                    triggerViolation(`Menekan tombol pintasan terlarang (${e.key})`);
+                }
+            });
+
+            document.addEventListener("keyup", (e) => {
+                if (state.isExamActive && !state.isSubmitted && e.key === "PrintScreen") {
+                    triggerViolation("Mencoba mengambil tangkapan layar (PrintScreen)");
+                }
+            });
+        }
+
+        function openSubmitModal() {
+            const unanswered = state.answers.filter(a => a === null).length;
+            const summaryText = document.getElementById("submit-summary-text");
+            
+            if (unanswered > 0) {
+                summaryText.innerHTML = `Masih terdapat <strong class="text-rose-600">${unanswered} soal belum dijawab</strong>. Apakah Anda yakin ingin mengakhiri ujian sekarang?`;
+            } else {
+                summaryText.textContent = "Semua soal telah terjawab. Apakah Anda yakin ingin mengakhiri dan mengumpulkan jawaban sekarang?";
+            }
+            document.getElementById("submit-modal").classList.remove("hidden");
+        }
+
+        function closeSubmitModal() {
+            document.getElementById("submit-modal").classList.add("hidden");
+        }
+
+        function finishExam(submitReason) {
+            if (state.isSubmitted) return;
+            state.isSubmitted = true;
+            state.isExamActive = false;
+            clearInterval(state.timerInterval);
+
+            closeSubmitModal();
+            closeLightbox();
+            document.getElementById("cheat-modal").classList.add("hidden");
+
+            if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(() => {});
+            }
+
+            let correctCount = 0;
+            let wrongCount = 0;
+            let emptyCount = 0;
+            const optionLetters = ["A", "B", "C", "D", "E"];
+            const answerDetails = [];
+
+            questionBank.forEach((q, idx) => {
+                const userAns = state.answers[idx];
+                if (userAns === null) {
+                    emptyCount++;
+                    answerDetails.push(`${idx + 1}:-`);
+                } else if (userAns === q.answer) {
+                    correctCount++;
+                    answerDetails.push(`${idx + 1}:${optionLetters[userAns]}(B)`);
+                } else {
+                    wrongCount++;
+                    answerDetails.push(`${idx + 1}:${optionLetters[userAns]}(S)`);
+                }
+            });
+
+            const finalScore = Math.round((correctCount / questionBank.length) * 100);
+
+            document.getElementById("exam-screen").classList.add("hidden");
+            document.getElementById("result-screen").classList.remove("hidden");
+
+            document.getElementById("result-student-identity").textContent = `${state.studentName} • Kelas ${state.studentClass}`;
+            document.getElementById("result-score").textContent = finalScore;
+            document.getElementById("result-submit-reason").textContent = submitReason;
+            document.getElementById("result-correct").textContent = correctCount;
+            document.getElementById("result-wrong").textContent = wrongCount;
+            document.getElementById("result-empty").textContent = emptyCount;
+            document.getElementById("result-violations").textContent = state.violations;
+
+            const payload = {
+                waktu: new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }),
+                nama: state.studentName,
+                kelas: state.studentClass,
+                nilai: finalScore,
+                jumlahBenar: correctCount,
+                jumlahSalah: wrongCount,
+                kosong: emptyCount,
+                catatanPelanggaran: `${state.violations}x (${submitReason}) | Log: ${state.violationLogs.join("; ") || "Bersih"}`,
+                rincianJawaban: answerDetails.join(", ")
+            };
+
+            sendResultsToGoogleSheets(payload);
+        }
+
+        async function sendResultsToGoogleSheets(payload) {
+            const syncBox = document.getElementById("sync-status");
+
+            if (EXAM_CONFIG.appsScriptUrl.includes("GANTI_DENGAN_ID_DEPLOYMENT_ANDA")) {
+                syncBox.className = "p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs";
+                syncBox.innerHTML = "<strong>Mode Simulasi Lokal:</strong> URL Google Apps Script belum dipasang. Nilai sudah dihitung di layar ini.";
+                return;
+            }
+
+            try {
+                await fetch(EXAM_CONFIG.appsScriptUrl, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: {
+                        "Content-Type": "text/plain;charset=utf-8"
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                syncBox.className = "p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium flex items-center justify-center gap-2";
+                syncBox.innerHTML = `
+                    <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span>Rekap hasil ujian berhasil dikirim ke Google Sheets!</span>
+                `;
+            } catch (error) {
+                syncBox.className = "p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-80 text-xs";
+                syncBox.innerHTML = "Terjadi kendala jaringan saat mengirim data ke Google Sheets. Harap screenshot halaman ini sebagai bukti.";
+            }
+        }
+    </script>
+</body>
+</html>
